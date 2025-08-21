@@ -1,0 +1,86 @@
+{
+  "info": {
+    "name": "Payroll APIs",
+    "_postman_id": "12345-abcde-67890",
+    "description": "APIs for Department, Employee, Salary, Leaves",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create Department",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"HR\"\n}"
+        },
+        "url": { "raw": "http://127.0.0.1:8000/api/departments/", "host": ["127.0.0.1"], "port": "8000", "path": ["api","departments"] }
+      }
+    },
+    {
+      "name": "Create Employee",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"John Doe\",\n  \"base_salary\": 30000,\n  \"department\": 1\n}"
+        },
+        "url": { "raw": "http://127.0.0.1:8000/api/employees/", "host": ["127.0.0.1"], "port": "8000", "path": ["api","employees"] }
+      }
+    },
+    {
+      "name": "Set Base Salary for Employee",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"base_salary\": 35000\n}"
+        },
+        "url": { "raw": "http://127.0.0.1:8000/api/employees/1/salary/", "host": ["127.0.0.1"], "port": "8000", "path": ["api","employees","1","salary"] }
+      }
+    },
+    {
+      "name": "Update Leave Count",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"employee\": 1,\n  \"month\": 8,\n  \"year\": 2025,\n  \"leaves\": 2\n}"
+        },
+        "url": { "raw": "http://127.0.0.1:8000/api/leaves/update/", "host": ["127.0.0.1"], "port": "8000", "path": ["api","leaves","update"] }
+      }
+    },
+    {
+      "name": "Calculate Payable Salary",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"employee\": 1,\n  \"month\": 8,\n  \"year\": 2025\n}"
+        },
+        "url": { "raw": "http://127.0.0.1:8000/api/salary/calculate/", "host": ["127.0.0.1"], "port": "8000", "path": ["api","salary","calculate"] }
+      }
+    },
+    {
+      "name": "High Earners in Department",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "http://127.0.0.1:8000/api/department/1/high-earners/", "host": ["127.0.0.1"], "port": "8000", "path": ["api","department","1","high-earners"] }
+      }
+    },
+    {
+      "name": "High Earners in Specific Month",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "http://127.0.0.1:8000/api/department/1/high-earners/8/2025/", "host": ["127.0.0.1"], "port": "8000", "path": ["api","department","1","high-earners","8","2025"] }
+      }
+    }
+  ]
+}

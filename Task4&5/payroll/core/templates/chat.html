@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+  <body>
+    <h3>Dept Chat (Employee ID based)</h3>
+    <input id="emp" placeholder="employee_id" />
+    <button id="connect">Connect</button>
+    <div id="log" style="border:1px solid #ccc;height:200px;overflow:auto;margin:10px 0;"></div>
+    <input id="msg" placeholder="type message" />
+    <button id="send">Send</button>
+
+    <script>
+      let ws;
+      const log = (m) => {
+        const d = document.getElementById('log');
+        d.innerHTML += `<div>${m}</div>`;
+        d.scrollTop = d.scrollHeight;
+      };
+
+      document.getElementById('connect').onclick = () => {
+        const emp = document.getElementById('emp').value.trim();
+        ws = new WebSocket(`ws://${location.host}/ws/chat/${emp}/`);
+        ws.onopen = () => log("connected");
+        ws.onmessage = (e) => log("recv: " + e.data);
+        ws.onclose = () => log("closed");
+      };
+
+      document.getElementById('send').onclick = () => {
+        const msg = document.getElementById('msg').value;
+        ws && ws.send(JSON.stringify({ message: msg }));
+      };
+    </script>
+  </body>
+</html>
